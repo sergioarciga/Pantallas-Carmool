@@ -1,0 +1,132 @@
+import image from "./image.svg";
+import isolationMode2 from "./isolation-mode-2.svg";
+import isolationMode3 from "./isolation-mode-3.svg";
+import isolationMode4 from "./isolation-mode-4.svg";
+import isolationMode from "./isolation-mode.svg";
+import vector2 from "./vector-2.svg";
+import vector from "./vector.svg";
+
+const services = [
+  {
+    id: 1,
+    image: isolationMode,
+    imagePosition: "top",
+    title: (
+      <>
+        Hojalatería
+        <br />y Pintura
+      </>
+    ),
+  },
+  {
+    id: 2,
+    image: isolationMode2,
+    imagePosition: "bottom",
+    title: <>Detailing</>,
+  },
+  {
+    id: 3,
+    image: isolationMode3,
+    imagePosition: "top",
+    title: (
+      <>
+        Mecánica
+        <br />
+        General
+      </>
+    ),
+  },
+  {
+    id: 4,
+    image: isolationMode4,
+    imagePosition: "bottom",
+    title: (
+      <>
+        Gestión de
+        <br />
+        Flotillas
+      </>
+    ),
+  },
+];
+
+export const Frame = (): JSX.Element => {
+  return (
+    <div className="flex flex-col w-[1254px] h-[952px] items-center justify-center gap-[91px] pl-[120px] pr-0 py-0 relative">
+      <div className="flex items-center relative self-stretch w-full flex-[0_0_auto]">
+        <div className="inline-flex items-center justify-center gap-2.5 px-[29px] py-7 relative flex-[0_0_auto] bg-[#f00001] rounded-[10px_0px_0px_10px]">
+          <div className="relative w-fit mt-[-1.00px] [font-family:'Work_Sans-SemiBold',Helvetica] font-semibold text-white text-5xl text-center tracking-[-0.43px] leading-[22px] whitespace-nowrap">
+            Servicios automotrices
+          </div>
+        </div>
+
+        <div className="relative w-[110px] h-[78px]">
+          <img
+            className="absolute w-full h-full top-0 left-0"
+            alt="Vector"
+            src={vector}
+          />
+          <img
+            className="w-[76.62%] left-[23.38%] absolute h-full top-0"
+            alt="Vector"
+            src={image}
+          />
+          <img
+            className="w-[38.96%] left-[61.04%] absolute h-full top-0"
+            alt="Vector"
+            src={vector2}
+          />
+        </div>
+      </div>
+
+      <div className="inline-flex items-start gap-[34px] relative flex-[0_0_auto]">
+        {services.map((service) => (
+          <div
+            key={service.id}
+            className="inline-flex items-start gap-4 relative flex-[0_0_auto]"
+          >
+            <div className="flex flex-col w-[245px] h-[330px] items-center justify-center relative">
+              {service.imagePosition === "top" ? (
+                <>
+                  <img
+                    className="relative w-[245px] h-[212px] mt-[-24.00px]"
+                    alt="Isolation mode"
+                    src={service.image}
+                  />
+                  <div className="flex flex-col w-[245px] h-[166px] items-center justify-center gap-[33px] px-[21px] py-[25px] relative mb-[-24.00px] bg-[#3e3e3e] rounded-[0px_0px_20px_20px]">
+                    <p className="relative w-[243px] mt-[-16.00px] mb-[-14.00px] ml-[-20.00px] mr-[-20.00px] [font-family:'Work_Sans-ExtraBold',Helvetica] font-extrabold text-[#f4f4f4] text-3xl text-center tracking-[-0.43px] leading-[30px]">
+                      <span className="tracking-[-0.13px] leading-[31px]">
+                        <br />
+                      </span>
+                      <span className="text-4xl tracking-[-0.15px] leading-[42px]">
+                        {service.title}
+                      </span>
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex flex-col w-[245px] h-[166px] items-center justify-center gap-[33px] px-[21px] py-[25px] relative mt-[-24.00px] bg-[#3e3e3e] rounded-[20px_20px_0px_0px]">
+                    <p className="relative w-[243px] ml-[-20.00px] mr-[-20.00px] [font-family:'Work_Sans-ExtraBold',Helvetica] font-extrabold text-[#f4f4f4] text-3xl text-center tracking-[-0.43px] leading-[30px]">
+                      <span className="tracking-[-0.13px] leading-[31px]">
+                        <br />
+                      </span>
+                      <span className="text-4xl tracking-[-0.15px] leading-[42px]">
+                        {service.title}
+                      </span>
+                    </p>
+                  </div>
+                  <img
+                    className="relative w-[245px] h-[212px] mb-[-24.00px]"
+                    alt="Isolation mode"
+                    src={service.image}
+                  />
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
