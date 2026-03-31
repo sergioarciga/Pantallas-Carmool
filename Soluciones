@@ -1,0 +1,36 @@
+import capa2 from "./capa-2.svg";
+import carsNb1 from "./cars-NB-1.png";
+
+export const Frame = (): JSX.Element => {
+  return (
+    <div className="flex flex-col w-[1254px] h-[952px] items-center justify-center gap-12 pl-[120px] pr-0 py-0 relative">
+      <div className="inline-flex items-start flex-[0_0_auto] ml-[-6.50px] mr-[-6.50px] justify-center relative">
+        <img
+          className="relative w-[645px] h-[951px] aspect-[0.68]"
+          alt="Cars NB"
+          src={carsNb1}
+        />
+
+        <div className="inline-flex h-[896px] items-center flex-[0_0_auto] justify-center relative">
+          <div className="inline-flex flex-col items-start gap-4 flex-[0_0_auto] justify-center relative">
+            <img className="relative w-[391px] h-32" alt="Capa" src={capa2} />
+
+            <div className="flex flex-col w-[502px] h-[260px] items-start gap-[33px] px-[37px] py-[25px] rounded-[0px_20px_20px_0px] justify-center relative">
+              <div className="relative self-stretch h-[215px] mt-[-3.50px] mb-[-1.50px] [font-family:'Work_Sans-Bold',Helvetica] font-bold text-[#f4f4f4] text-[64px] tracking-[-0.43px] leading-[69px]">
+                Soluciones automotrices profesionales
+              </div>
+            </div>
+
+            <div className="inline-flex items-center gap-2.5 px-[42px] py-0 flex-[0_0_auto] justify-center relative">
+              <div className="relative w-fit mt-[-1.00px] [font-family:'Work_Sans-Regular',Helvetica] font-normal text-[#f4f4f4] text-4xl tracking-[-0.43px] leading-[46px]">
+                📋 Gestión
+                <br />🔧 Mantenimiento
+                <br />⚙ Reparación
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
