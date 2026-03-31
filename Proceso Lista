@@ -1,0 +1,134 @@
+import image from "./image.svg";
+import isolationMode2 from "./isolation-mode-2.svg";
+import isolationMode from "./isolation-mode.svg";
+import vector2 from "./vector-2.svg";
+import vector from "./vector.svg";
+
+const processItems = [
+  {
+    id: 1,
+    iconType: "bg",
+    iconClass:
+      "relative w-[75px] h-[59px] aspect-[1.27] bg-[url(/vector-3.svg)] bg-[100%_100%]",
+    label: "Diagnóstico Técnico",
+    imgSrc: null,
+    imgAlt: null,
+  },
+  {
+    id: 2,
+    iconType: "bg",
+    iconClass:
+      "relative w-[69px] h-[59px] aspect-[1.16] bg-[url(/vector-4.svg)] bg-[100%_100%]",
+    label: "Cotización Clara",
+    imgSrc: null,
+    imgAlt: null,
+  },
+  {
+    id: 3,
+    iconType: "img",
+    iconClass: "relative w-[75px] h-[54px] aspect-[1.38]",
+    label: "Ejecución Controlada",
+    imgSrc: isolationMode,
+    imgAlt: "Isolation mode",
+  },
+  {
+    id: 4,
+    iconType: "img",
+    iconClass: "relative w-[75px] h-[59px] aspect-[1.26]",
+    label: "Entrega Puntual",
+    imgSrc: isolationMode2,
+    imgAlt: "Isolation mode",
+  },
+];
+
+export const Frame = (): JSX.Element => {
+  return (
+    <div className="flex flex-col w-[1254px] h-[952px] items-center justify-center gap-12 pl-[120px] pr-0 py-0 relative">
+      <div className="flex self-stretch w-full items-center relative flex-[0_0_auto]">
+        <div className="flex w-[547px] items-center gap-2.5 px-[29px] py-7 relative bg-[#f00001] rounded-[10px_0px_0px_10px]">
+          <div className="relative w-[496px] mt-[-1.00px] mr-[-7.00px] [font-family:'Work_Sans-SemiBold',Helvetica] font-semibold text-white text-5xl tracking-[-0.43px] leading-[22px]">
+            Proceso Profesional
+          </div>
+        </div>
+
+        <div className="relative w-[110px] h-[78px]">
+          <img
+            className="absolute w-full h-full top-0 left-0"
+            alt="Vector"
+            src={vector}
+          />
+
+          <img
+            className="w-[76.62%] left-[23.38%] absolute h-full top-0"
+            alt="Vector"
+            src={image}
+          />
+
+          <img
+            className="w-[38.96%] left-[61.04%] absolute h-full top-0"
+            alt="Vector"
+            src={vector2}
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-col w-[1040px] justify-center gap-[38px] items-center relative flex-[0_0_auto]">
+        {processItems.map((item) => {
+          if (item.id === 3) {
+            return (
+              <div
+                key={item.id}
+                className="flex gap-1.5 px-2 py-0 self-stretch w-full items-center relative flex-[0_0_auto]"
+              >
+                <img
+                  className={item.iconClass}
+                  alt={item.imgAlt}
+                  src={item.imgSrc}
+                />
+                <div className="inline-flex justify-center gap-2.5 p-2.5 items-center relative flex-[0_0_auto]">
+                  <div className="relative w-fit mt-[-1.00px] [font-family:'Work_Sans-Medium',Helvetica] font-medium text-white text-5xl tracking-[-0.43px] leading-[22px] whitespace-nowrap">
+                    {item.label}
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          if (item.id === 4) {
+            return (
+              <div
+                key={item.id}
+                className="flex items-center gap-1.5 relative self-stretch w-full flex-[0_0_auto]"
+              >
+                <div className="inline-flex justify-center gap-2.5 p-2.5 items-center relative flex-[0_0_auto]">
+                  <img
+                    className={item.iconClass}
+                    alt={item.imgAlt}
+                    src={item.imgSrc}
+                  />
+                  <div className="relative w-fit [font-family:'Work_Sans-Medium',Helvetica] font-medium text-white text-5xl tracking-[-0.43px] leading-[22px] whitespace-nowrap">
+                    {item.label}
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <div
+              key={item.id}
+              className="flex items-center gap-1.5 relative self-stretch w-full flex-[0_0_auto]"
+            >
+              <div className="inline-flex justify-center gap-2.5 p-2.5 items-center relative flex-[0_0_auto]">
+                <div className={item.iconClass} />
+                <div className="relative w-fit [font-family:'Work_Sans-Medium',Helvetica] font-medium text-white text-5xl tracking-[-0.43px] leading-[22px] whitespace-nowrap">
+                  {item.label}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
